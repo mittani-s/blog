@@ -1,0 +1,77 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import Header from '../components/Header.astro';
+
+type Props = CollectionEntry<'blog'>['data'];
+
+const { title, description, pubDate, updatedDate } = Astro.props;
+---
+
+<html lang="ja">
+	<head>
+		<BaseHead title={title} description={description} />
+		<style>
+			.article-wrap {
+				max-width: 42rem;
+				margin: 0 auto;
+				padding: 0 0 3rem;
+			}
+			.article-meta {
+				margin-bottom: 0.5rem;
+				color: var(--text-muted);
+				font-size: 14px;
+				line-height: 1.5;
+			}
+			.article-meta time {
+				color: var(--text-muted);
+			}
+			.article-title {
+				margin: 0 0 1.25rem;
+				padding: 0;
+				font-size: 24px;
+				font-weight: 700;
+				line-height: 1.5;
+				color: var(--text);
+				text-align: left;
+			}
+			.last-updated-on {
+				margin-top: 0.35rem;
+				font-style: normal;
+				color: var(--text-muted);
+			}
+			.prose.article-body {
+				width: 100%;
+				max-width: none;
+				margin: 0;
+				padding: 0;
+				color: var(--text);
+			}
+		</style>
+	</head>
+
+	<body>
+		<Header />
+		<main>
+			<article class="article-wrap">
+				<div class="article-meta">
+					<FormattedDate date={pubDate} />
+					{
+						updatedDate && (
+							<div class="last-updated-on">
+								更新: <FormattedDate date={updatedDate} />
+							</div>
+						)
+					}
+				</div>
+				<h1 class="article-title">{title}</h1>
+				<div class="prose article-body">
+					<slot />
+				</div>
+			</article>
+		</main>
+		<Footer />
+	</body>
+</html>

@@ -1,0 +1,94 @@
+---
+import { getCollection } from 'astro:content';
+import BaseHead from '../../components/BaseHead.astro';
+import Footer from '../../components/Footer.astro';
+import FormattedDate from '../../components/FormattedDate.astro';
+import Header from '../../components/Header.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
+
+const posts = (await getCollection('blog')).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+---
+
+<!doctype html>
+<html lang="ja">
+	<head>
+		<BaseHead title={`Blog — ${SITE_TITLE}`} description={SITE_DESCRIPTION} />
+		<style>
+			.page-title {
+				margin: 0 0 1.25rem;
+				font-size: 24px;
+				font-weight: 700;
+			}
+			.post-list {
+				list-style: none;
+				margin: 0;
+				padding: 0;
+				border-top: 1px solid var(--border);
+			}
+			.post-list li {
+				border-bottom: 1px solid var(--border);
+			}
+			.post-list a {
+				display: flex;
+				flex-direction: row;
+				align-items: baseline;
+				gap: 1rem 1.5rem;
+				padding: 0.75rem 0;
+				text-decoration: none;
+				color: var(--text);
+				transition: color 0.15s ease;
+			}
+			.post-list a:hover {
+				color: var(--accent);
+			}
+			.post-list a:hover time {
+				color: var(--accent);
+			}
+			.post-list time {
+				flex: 0 0 auto;
+				color: var(--text-muted);
+				font-size: 14px;
+				font-variant-numeric: tabular-nums;
+				line-height: 1.5;
+				min-width: 6.5rem;
+			}
+			.post-list .post-title {
+				flex: 1;
+				font-size: 16px;
+				font-weight: 500;
+				line-height: 1.5;
+				margin: 0;
+			}
+			@media (max-width: 540px) {
+				.post-list a {
+					flex-wrap: wrap;
+					gap: 0.25rem 0.75rem;
+				}
+				.post-list time {
+					min-width: unset;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<h1 class="page-title">Blog</h1>
+			<ul class="post-list">
+				{
+					posts.map((post) => (
+						<li>
+							<a href={`/blog/${post.id}/`}>
+								<FormattedDate date={post.data.pubDate} />
+								<span class="post-title">{post.data.title}</span>
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</main>
+		<Footer />
+	</body>
+</html>
