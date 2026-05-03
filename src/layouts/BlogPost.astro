@@ -14,10 +14,13 @@ const { title, description, pubDate, updatedDate } = Astro.props;
 	<head>
 		<BaseHead title={title} description={description} />
 		<style>
+			/* Match PostListLayout: use full `main` column (same as listing). */
 			.article-wrap {
-				max-width: 42rem;
-				margin: 0 auto;
+				width: 100%;
+				max-width: none;
+				margin: 0;
 				padding: 0 0 3rem;
+				box-sizing: border-box;
 			}
 			.article-meta {
 				margin-bottom: 0.5rem;

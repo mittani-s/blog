@@ -12,6 +12,23 @@
 	--accent-hover: #bae6fd;
 	--code-bg: #2a2a32;
 	--blockquote-border: #52525b;
+	--layout-max: 860px;
+	--layout-max-sm: 680px;
+}
+
+/* Centered column; title / body align to the left inside */
+.layout-container {
+	width: 100%;
+	max-width: var(--layout-max);
+	margin-inline: auto;
+	padding-inline: 1rem;
+	box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+	.layout-container {
+		max-width: var(--layout-max-sm);
+	}
 }
 
 *,
@@ -39,10 +56,17 @@ body {
 }
 
 main {
-	width: 720px;
-	max-width: calc(100% - 2em);
-	margin: 0 auto;
+	width: 100%;
+	max-width: var(--layout-max);
+	margin-inline: auto;
 	padding: 2rem 1rem 4rem;
+	box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+	main {
+		max-width: var(--layout-max-sm);
+	}
 }
 
 h1,
@@ -174,7 +198,7 @@ hr {
 
 @media (max-width: 720px) {
 	main {
-		padding: 1.25rem 1rem 3rem;
+		padding-block: 1.25rem 3rem;
 	}
 }
 
